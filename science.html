@@ -1,99 +1,127 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Track Your Courier - Banda Ki Seva</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
-      background-color: #f2f2f2;
-    }
-    .container {
-      background-color: white;
-      padding: 20px;
-      border-radius: 10px;
-      max-width: 500px;
-      margin: auto;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    h2 {
-      text-align: center;
-      color: #333;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      box-sizing: border-box;
-    }
-    button {
-      padding: 12px 20px;
-      background-color: #009688;
-      color: white;
-      border: none;
-      width: 100%;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #00796b;
-    }
-    .result {
-      margin-top: 20px;
-      padding: 15px;
-      background-color: #e0f7fa;
-      border-left: 5px solid #009688;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>विज्ञान और आविष्कार</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#071426,#10102c);
+ color:white;
+}
+.container{max-width:850px;margin:auto}
+.header{
+ text-align:center;padding:25px 15px;
+ border-radius:18px;
+ background:linear-gradient(135deg,#006064,#283593);
+ box-shadow:0 0 25px #00e5ff55;
+}
+.header h2{margin:0 0 8px;font-size:27px}
+.header p{margin:0;color:#d8faff}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;margin-top:25px;
+}
+.card{
+ padding:20px 12px;
+ min-height:90px;
+ display:flex;align-items:center;gap:10px;
+ background:#151f36;
+ border:1px solid #263d60;
+ border-radius:13px;
+ cursor:pointer;
+ transition:.2s;
+ font-size:15px;
+}
+.card:hover{
+ border-color:#00e5ff;
+ transform:translateY(-3px);
+}
+.card.selected{
+ background:#073b50;
+ border:2px solid #00e5ff;
+ box-shadow:0 0 15px #00e5ff55;
+}
+.emoji{font-size:25px}
+button{
+ width:100%;padding:15px;margin-top:25px;
+ border:0;border-radius:12px;
+ background:linear-gradient(90deg,#00bcd4,#3f51b5);
+ color:white;font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+#result{margin-top:20px;color:#9fffe9;text-align:center}
+@media(max-width:500px){
+ .grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-
 <div class="container">
-  <h2>Courier Tracking</h2>
-  <input type="text" id="trackingId" placeholder="Enter your Tracking ID" />
-  <button onclick="trackOrder()">Track</button>
-  <div id="result" class="result" style="display:none;"></div>
+
+<div class="header">
+ <h2>🔬 विज्ञान और आविष्कार</h2>
+ <p>अपनी वैज्ञानिक प्रतिभा और आविष्कार का हुनर चुनें</p>
+</div>
+
+<div class="grid" id="talentGrid"></div>
+
+<button onclick="submitTalents()">आगे बढ़ें →</button>
+<div id="result"></div>
+
 </div>
 
 <script>
-  const dummyTrackingData = {
-    "BKS12345": {
-      status: "Out for delivery",
-      location: "Banda City Center",
-      expected: "Today 4:00 PM"
-    },
-    "BKS98765": {
-      status: "Delivered",
-      location: "Civil Lines",
-      expected: "Yesterday 3:00 PM"
-    },
-    "BKS11111": {
-      status: "In Transit",
-      location: "Lucknow Dispatch Center",
-      expected: "Tomorrow 2:00 PM"
-    }
-  };
+const talents = [
+ ["🤖","रोबोटिक्स एक्सपर्ट"],
+ ["🔌","इलेक्ट्रॉनिक्स प्रोजेक्ट मेकर"],
+ ["🚁","ड्रोन टेक्नोलॉजी एक्सपर्ट"],
+ ["☀️","सोलर पैनल टेक्नीशियन"],
+ ["🖨️","3D प्रिंटिंग एक्सपर्ट"],
+ ["🔬","साइंस मॉडल मेकर"],
+ ["🧪","विज्ञान प्रयोग विशेषज्ञ"],
+ ["🌱","पर्यावरण संरक्षण विशेषज्ञ"],
+ ["♻️","रीसाइक्लिंग इनोवेटर"],
+ ["⚙️","मशीन डिजाइनर"]
+];
 
-  function trackOrder() {
-    const trackingId = document.getElementById("trackingId").value.trim().toUpperCase();
-    const resultBox = document.getElementById("result");
+let selected = [];
 
-    if (trackingId in dummyTrackingData) {
-      const data = dummyTrackingData[trackingId];
-      resultBox.innerHTML = `
-        <strong>Status:</strong> ${data.status}<br>
-        <strong>Location:</strong> ${data.location}<br>
-        <strong>Expected Delivery:</strong> ${data.expected}
-      `;
-    } else {
-      resultBox.innerHTML = `<span style="color:red;">Invalid Tracking ID. Please try again.</span>`;
-    }
+const grid = document.getElementById("talentGrid");
 
-    resultBox.style.display = "block";
+talents.forEach(([emoji,name])=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`<span class="emoji">${emoji}</span><span>${name}</span>`;
+
+ card.onclick=()=>{
+  if(selected.includes(name)){
+   selected=selected.filter(item=>item!==name);
+   card.classList.remove("selected");
+  }else{
+   selected.push(name);
+   card.classList.add("selected");
   }
-</script>
+ };
+ grid.appendChild(card);
+});
 
+function submitTalents(){
+ if(selected.length===0){
+  document.getElementById("result").innerText="कृपया कम से कम एक टैलेंट चुनें।";
+  return;
+ }
+
+ document.getElementById("result").innerHTML=
+  "आपके चुने गए टैलेंट:<br>"+selected.join("<br>");
+
+ console.log("Selected Talents:",selected);
+}
+</script>
 </body>
 </html>
