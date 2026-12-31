@@ -1,1 +1,134 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अनोखे और विशेष टैलेंट</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#071426,#10102c);
+ color:white;
+}
+.container{max-width:850px;margin:auto}
+.header{
+ text-align:center;padding:25px 15px;
+ border-radius:18px;
+ background:linear-gradient(135deg,#6a1b9a,#283593);
+ box-shadow:0 0 25px #d500f955;
+}
+.header h2{margin:0 0 8px;font-size:27px}
+.header p{margin:0;color:#f3d9ff}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;margin-top:25px;
+}
+.card{
+ padding:20px 12px;
+ min-height:90px;
+ display:flex;align-items:center;gap:10px;
+ background:#151f36;
+ border:1px solid #263d60;
+ border-radius:13px;
+ cursor:pointer;
+ transition:.2s;
+ font-size:15px;
+}
+.card:hover{
+ border-color:#e040fb;
+ transform:translateY(-3px);
+}
+.card.selected{
+ background:#402052;
+ border:2px solid #e040fb;
+ box-shadow:0 0 15px #e040fb55;
+}
+.emoji{font-size:25px}
+button{
+ width:100%;padding:15px;margin-top:25px;
+ border:0;border-radius:12px;
+ background:linear-gradient(90deg,#ab47bc,#3f51b5);
+ color:white;font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+#result{margin-top:20px;color:#f3c9ff;text-align:center}
+@media(max-width:500px){
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+ <h2>🌟 अनोखे और विशेष टैलेंट</h2>
+ <p>अपनी अनोखी प्रतिभा और खास हुनर को चुनें</p>
+</div>
+
+<div class="grid" id="talentGrid"></div>
+
+<button onclick="submitTalents()">आगे बढ़ें →</button>
+<div id="result"></div>
+
+</div>
+
+<script>
+const talents = [
+ ["🎩","जादू के करतब दिखाने वाले"],
+ ["🧩","पजल सॉल्वर"],
+ ["🧊","रुबिक क्यूब एक्सपर्ट"],
+ ["🧠","मेमोरी चैंपियन"],
+ ["📖","स्पीड रीडर"],
+ ["⌨️","स्पीड टाइपिस्ट"],
+ ["✍️","सुंदर लिखावट विशेषज्ञ"],
+ ["🧸","हाथ की कठपुतली कलाकार"],
+ ["🎭","पपेट शो कलाकार"],
+ ["🎶","बांसुरी वादक"],
+ ["🎸","सितार वादक"],
+ ["🥁","ढोलक वादक"],
+ ["💃","लोकनृत्य कलाकार"],
+ ["😂","स्टैंडअप कॉमेडियन"],
+ ["🎤","स्टेज परफॉर्मर"]
+];
+
+let selected = [];
+
+const grid = document.getElementById("talentGrid");
+
+talents.forEach(([emoji,name])=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`<span class="emoji">${emoji}</span><span>${name}</span>`;
+
+ card.onclick=()=>{
+  if(selected.includes(name)){
+   selected=selected.filter(item=>item!==name);
+   card.classList.remove("selected");
+  }else{
+   selected.push(name);
+   card.classList.add("selected");
+  }
+ };
+ grid.appendChild(card);
+});
+
+function submitTalents(){
+ if(selected.length===0){
+  document.getElementById("result").innerText=
+  "कृपया कम से कम एक टैलेंट चुनें।";
+  return;
+ }
+
+ document.getElementById("result").innerHTML=
+  "आपके चुने गए टैलेंट:<br>"+selected.join("<br>");
+
+ console.log("Selected Talents:",selected);
+}
+</script>
+</body>
+</html>
+
