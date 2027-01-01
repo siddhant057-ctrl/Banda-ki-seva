@@ -1,173 +1,218 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register - Banda Ki Seva</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration | My Talent Website</title>
 
-    body {
-      background: #0f0f0f;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-
-    .container {
-      position: relative;
-      width: 360px;
-      background: #1f1f1f;
-      padding: 40px;
-      border-radius: 20px;
-      box-shadow: 0 0 25px rgba(0, 255, 150, 0.2);
-      z-index: 1;
-    }
-
-    .container::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      right: -2px;
-      bottom: -2px;
-      background: linear-gradient(45deg, #00ffcc, #ff00aa);
-      filter: blur(20px);
-      z-index: -1;
-      border-radius: 20px;
-      animation: glow 6s linear infinite;
-    }
-
-    @keyframes glow {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    h1, h2 {
-      text-align: center;
-      color: #ffffff;
-      margin-bottom: 20px;
-      text-shadow: 0 0 8px #00ffcc;
-    }
-
-    .top-links {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .top-links a {
-      margin: 0 10px;
-      font-weight: bold;
-      color: #ff00aa;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-
-    .top-links a:hover {
-      text-shadow: 0 0 5px #ff00aa;
-    }
-
-    label {
-      font-weight: 600;
-      margin-top: 10px;
-      display: block;
-      color: #fff;
-      text-shadow: 0 0 4px #00ffcc;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"] {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0 20px;
-      background: transparent;
-      border: 2px solid #555;
-      border-radius: 30px;
-      color: #fff;
-      outline: none;
-    }
-
-    input::placeholder {
-      color: #aaa;
-    }
-
-    button {
-      width: 100%;
-      background-color: #00ffcc;
-      color: #000;
-      padding: 12px;
-      border: none;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    button:hover {
-      background-color: #00d4aa;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px 12px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#101b38,#24518a);
+ color:#222;min-height:100vh
+}
+.container{
+ max-width:480px;margin:20px auto;
+ padding:28px;background:white;
+ border-radius:18px;box-shadow:0 10px 35px #0005
+}
+h1{text-align:center;color:#173b75}
+.subtitle{text-align:center;color:#666}
+label{display:block;margin-top:15px;font-weight:bold}
+input{
+ width:100%;padding:12px;margin-top:7px;
+ border:1px solid #ccc;border-radius:8px;font-size:15px
+}
+button{
+ width:100%;padding:14px;margin-top:20px;
+ background:#1769d2;color:white;border:0;
+ border-radius:8px;font-size:16px;cursor:pointer
+}
+button:disabled{opacity:.6}
+.photo{text-align:center;margin:20px 0}
+.photo img{
+ width:115px;height:115px;border-radius:50%;
+ object-fit:cover;border:3px solid #1769d2
+}
+.photo input{border:0}
+.message{text-align:center;margin-top:15px;line-height:1.5}
+.small{font-size:12px;color:#666}
+a{color:#1769d2}
+</style>
 </head>
+
 <body>
+<div class="container">
+<h1>नया अकाउंट बनाएँ</h1>
+<p class="subtitle">My Talent Website में आपका स्वागत है</p>
 
-  <div class="container">
-    <h1>📦 Banda Ki Seva</h1>
-    <div class="top-links">
-      <a href="index.html">🏠 Home</a>
-      <a href="login.html">🔐 Login</a>
-      <a href="forgetpassword.html">🔐 Forget password</a>
-      
-    </div>
+<form id="registerForm">
 
-    <h2>📝 User Registration</h2>
-    <form onsubmit="registerUser(event)">
-      <label for="fullname">Full Name</label>
-      <input type="text" id="fullname" placeholder="Enter your name" required>
+<div class="photo">
+<img id="photoPreview"
+src="https://placehold.co/150x150?text=Profile"
+alt="Profile Preview">
+<label for="photo">अपनी प्रोफाइल फोटो चुनें</label>
+<input id="photo" type="file"
+accept="image/jpeg,image/png,image/webp">
+<p class="small">JPG, PNG या WEBP | अधिकतम 2 MB</p>
+</div>
 
-      <label for="phone">Phone Number</label>
-      <input type="text" id="phone" placeholder="Enter phone number" required>
+<label>पूरा नाम</label>
+<input id="full_name" type="text" required maxlength="100">
 
-      <label for="email">Email</label>
-      <input type="email" id="email" placeholder="Enter email" required>
+<label>ईमेल एड्रेस</label>
+<input id="email" type="email" required>
 
-      <label for="password">Password</label>
-      <input type="password" id="password" placeholder="Enter password" required>
+<label>मोबाइल नंबर</label>
+<input id="phone" type="tel" maxlength="15">
 
-      <button type="submit">Register</button>
-    </form>
-  </div>
+<label>पासवर्ड</label>
+<input id="password" type="password" minlength="8" required>
 
-  <script>
-    function registerUser(event) {
-      event.preventDefault();
+<label>पासवर्ड दोबारा डालें</label>
+<input id="confirm_password" type="password" minlength="8" required>
 
-      const name = document.getElementById("fullname").value;
-      const phone = document.getElementById("phone").value;
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
+<button id="registerButton" type="submit">अकाउंट बनाएँ</button>
+<div id="message" class="message" role="status"></div>
 
-      const user = {
-        name: name,
-        phone: phone,
-        email: email,
-        password: password,
-        orders: []
-      };
+<p class="small">
+पहले से अकाउंट है? <a href="login.html">लॉगिन करें</a>
+</p>
+</form>
+</div>
 
-      localStorage.setItem("user_" + phone, JSON.stringify(user));
-      alert("रजिस्ट्रेशन सफल! अब आप लॉगिन कर सकते हैं।");
-      window.location.href = "login.html";
-    }
-  </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 
+<script>
+const form = document.getElementById("registerForm");
+const photoInput = document.getElementById("photo");
+const preview = document.getElementById("photoPreview");
+const message = document.getElementById("message");
+const button = document.getElementById("registerButton");
+
+let selectedPhoto = null;
+
+photoInput.addEventListener("change", () => {
+ const file = photoInput.files[0];
+ selectedPhoto = null;
+
+ if(!file){
+   preview.src = "https://placehold.co/150x150?text=Profile";
+   return;
+ }
+
+ const allowed = ["image/jpeg","image/png","image/webp"];
+
+ if(!allowed.includes(file.type) || file.size > 2*1024*1024){
+   message.style.color = "red";
+   message.textContent = "JPG, PNG या WEBP फोटो चुनें। आकार 2 MB से कम होना चाहिए।";
+   photoInput.value = "";
+   preview.src = "https://placehold.co/150x150?text=Profile";
+   return;
+ }
+
+ selectedPhoto = file;
+ preview.src = URL.createObjectURL(file);
+ message.textContent = "";
+});
+
+form.addEventListener("submit", async (e) => {
+ e.preventDefault();
+
+ const name = document.getElementById("full_name").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const phone = document.getElementById("phone").value.trim();
+ const password = document.getElementById("password").value;
+ const confirm = document.getElementById("confirm_password").value;
+
+ if(password !== confirm){
+   message.style.color = "red";
+   message.textContent = "दोनों पासवर्ड एक जैसे नहीं हैं।";
+   return;
+ }
+
+ if(!window.supabaseClient){
+   message.style.color = "red";
+   message.textContent = "Supabase कनेक्शन नहीं मिला। Config फाइल जाँचें।";
+   return;
+ }
+
+ button.disabled = true;
+ button.textContent = "कृपया इंतजार करें...";
+ message.textContent = "";
+
+ try{
+   const client = window.supabaseClient;
+
+   const {data,error} = await client.auth.signUp({
+     email,
+     password,
+     options:{data:{full_name:name,phone}}
+   });
+
+   if(error) throw error;
+
+   if(!data.user) throw new Error("यूज़र अकाउंट नहीं बन पाया।");
+
+   // Email confirmation ON होने पर session तुरंत उपलब्ध नहीं हो सकता।
+   if(!data.session){
+     message.style.color = "green";
+     message.textContent =
+       "अकाउंट बन गया है। पहले ईमेल में Confirmation Link खोलें। फिर लॉगिन करके प्रोफाइल फोटो अपलोड करें।";
+     return;
+   }
+
+   const user = data.user;
+   let avatarUrl = null;
+
+   if(selectedPhoto){
+     const ext = selectedPhoto.name.split(".").pop().toLowerCase();
+     const path = user.id + "/avatar." + ext;
+
+     const {error:uploadError} = await client.storage
+       .from("avatars")
+       .upload(path, selectedPhoto, {
+         upsert:true,
+         contentType:selectedPhoto.type
+       });
+
+     if(uploadError) throw uploadError;
+
+     // Private bucket: save path, not a public URL.
+     avatarUrl = path;
+   }
+
+   const {error:profileError} = await client
+     .from("profiles")
+     .upsert({
+       id:user.id,
+       full_name:name,
+       email,
+       phone,
+       avatar_url:avatarUrl
+     }, {onConflict:"id"});
+
+   if(profileError) throw profileError;
+
+   message.style.color = "green";
+   message.textContent = "Registration सफल! आपका प्रोफाइल बन गया है।";
+
+   form.reset();
+   selectedPhoto = null;
+   preview.src = "https://placehold.co/150x150?text=Profile";
+
+ }catch(err){
+   message.style.color = "red";
+   message.textContent = err.message || "कुछ गलत हो गया।";
+ }finally{
+   button.disabled = false;
+   button.textContent = "अकाउंट बनाएँ";
+ }
+});
+</script>
 </body>
 </html>
